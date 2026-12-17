@@ -40,13 +40,25 @@ function pump(){
   fetch('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/'+z+'/'+x+'/'+y+'.png',{signal:AbortSignal.timeout(15000)})
    .then(r=>{if(!r.ok)throw Error();return r.blob()}).then(blob=>createImageBitmap(blob,{colorSpaceConversion:'none'}))
    .then(img=>{tiles.set(key,tint(img,z,y));img.close();failed.delete(key);
-     if(tiles.size>104)for(const id of tiles.keys())if(id){tiles.delete(id);break}
+     if(tiles.size>120)for(const id of tiles.keys())if(id){tiles.delete(id);break}
    }).catch(()=>failed.set(key,Date.now()+30000)).finally(()=>{
     pending.delete(key);version++;pump();if(!timer)timer=setTimeout(()=>{timer=0;if(nature.terrain)schedule()},135)
    })
  }
 }
-let lastPose='',pattern;
+let lastPose='',pattern,nextFetch=0;
+// Two channels at once, 8-bit fractional weights. Keep the alpha byte opaque.
+function blendColor(a,b,f){
+ const mask=0xff00ff,g=256-f;
+ return ((((a&mask)*g+(b&mask)*f+0x800080)>>>8)&mask)|
+        ((((a&0xff00)*g+(b&0xff00)*f+0x8000)>>>8)&0xff00)|0xff000000
+}
+function sampleTile(t,x,y){
+ x=Math.max(0,Math.min(255,x-.5));y=Math.max(0,Math.min(255,y-.5));
+ const i=x|0,j=y|0,k=i+(j<<8),right=i===255?0:1,down=j===255?0:256,
+ fx=(x-i)*256|0,fy=(y-j)*256|0;
+ return blendColor(blendColor(t[k],t[k+right],fx),blendColor(t[k+down],t[k+down+right],fx),fy)
+}
 function terrainPaint(){
  const pose=[lat,lng,R,w,h].join('/');
  if(lastPose!==pose){
@@ -56,11 +68,13 @@ function terrainPaint(){
  const key=pose+'/'+version+'/'+refine;
  if(key===viewKey&&!Array.from(failed.values()).some(t=>t<Date.now()))return pattern;for(const [k,t] of failed)if(t<Date.now())failed.delete(k);
  viewKey=key;
- const scale=Math.min(refine?1.35:.5,Math.sqrt((refine?1400000:130000)/(w*h)));
- const W=surface.width=Math.ceil(w*scale),D=surface.height=Math.ceil(h*scale);
+ const scale=Math.min(refine?1.55:1.25,Math.sqrt((refine?1450000:580000)/(w*h)));
+ const W=Math.ceil(w*scale),D=Math.ceil(h*scale);
+ if(surface.width!==W||surface.height!==D){surface.width=W;surface.height=D}
  const im=pixels.createImageData(W,D),buf=new Uint32Array(im.data.buffer);
  const s=Math.sin(lat*rad),c=Math.cos(lat*rad),level=Math.min(8,Math.max(3,Math.round(Math.log2(R*2*Math.PI/256)+(zoom>=3?.65:0))));
- const wanted=new Map(),N=2**level;
+ const wanted=new Map(),N=2**level,collect=refine||performance.now()>=nextFetch;
+ let prev=-1,t,l,m;
  let missing=0,total=0,coarse=0;
  for(let j=0;j<D;j++){
   const Y=(.5-(j+.5)/D)*h/R;
@@ -70,23 +84,38 @@ function terrainPaint(){
    const Z=Math.sqrt(Z2),sinA=Y*c+Z*s;
    if(Math.abs(sinA)>.996272076)continue;
    const u=((lng/360+Math.atan2(X,Z*c-Y*s)/(2*Math.PI)+.5)%1+1)%1,v=.5-Math.atanh(sinA)/(2*Math.PI);
-   let id=(level<<16)|((u*N|0)<<8)|(v*N|0);
-   if(refine&&Z>.18&&i%5===0&&j%5===0&&Z>(wanted.get(id)||0))wanted.set(id,Z);
+   const id=(level<<16)|((u*N|0)<<8)|(v*N|0);
+   if(collect&&Z>.08&&i%6===0&&j%6===0&&Z>(wanted.get(id)||0))wanted.set(id,Z);
    total++;
-   let l=level,t=tiles.get(id);
-   while(!t&&l>0){l--;id=(l<<16)|((u*2**l|0)<<8)|(v*2**l|0);t=tiles.get(id)}
+   if(id!==prev){
+    prev=id;l=level;t=tiles.get(id);
+    while(!t&&l>0){l--;const shift=level-l;
+     t=tiles.get((l<<16)|((((id>>8)&255)>>shift)<<8)|((id&255)>>shift))}
+    m=256<<l;
+   }
    if(!t){missing++;continue}
    if(l<level)coarse++;
-   const m=256<<l;
-   buf[j*W+i]=t[(((v*m)&255)<<8)|((u*m)&255)];
+   buf[j*W+i]=sampleTile(t,(u*m)%256,(v*m)%256);
   }
  }
- if(refine){
+ if(collect){
+  nextFetch=performance.now()+95;
   const ids=[...wanted.keys()].sort((a,b)=>wanted.get(b)-wanted.get(a)).slice(0,56);
-  needs=[0,...ids];
+  // Load a regional overview while the fine tiles arrive. Warm the next strip on either side.
+  const parents=new Set(),border=new Set();
+  for(const id of ids){
+   const x=id>>8&255,y=id&255;
+   if(level>3&&!tiles.has(id))parents.add(((level-2)<<16)|((x>>2)<<8)|(y>>2));
+   if(refine&&zoom>2)for(const [a,b] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){
+    const q=(level<<16)|(((a+N)%N)<<8)|b;
+    if(b>=0&&b<N&&!wanted.has(q))border.add(q)
+   }
+  }
+  const queue=[0,...ids.slice(0,3),...[...parents].slice(0,10),...ids.slice(3),...[...border].slice(0,8)];
+  needs=[...new Set(queue)];
   for(const id of ids)if(tiles.has(id)){const t=tiles.get(id);tiles.delete(id);tiles.set(id,t)}
   pump()
- }else needs=[];
+ }
  $('demNote').textContent=pending.size?'正在加载地形…':missing===total?'高程暂不可用，显示原底图':missing||coarse>total*.1?'部分区域使用概览或原底图':'地形已加载';
  pixels.putImageData(im,0,0);
  pattern=ctx.createPattern(surface,'no-repeat');pattern.setTransform(new DOMMatrix().scale(w/W,h/D));
