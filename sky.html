@@ -1,12 +1,27 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>日地月观测台 · History Atlas</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#080e19;color:#e9edf6;font:15px system-ui,sans-serif;color-scheme:dark;--gold:#ffda95;--line:#293647}main{max-width:1000px;margin:auto;padding:0 18px 36px}header,nav,.row,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}header{padding:20px 0}h1{font:500 23px serif;margin:0;letter-spacing:2px}button,input,select{border:1px solid var(--line);background:#111d2c;color:inherit;border-radius:10px;padding:9px 12px;font:inherit;min-width:0}button,select,input[type=range],summary{cursor:pointer}a,summary,small,footer{color:#a0b3cc;font-size:13px}a:hover,button:hover{color:var(--gold)}nav{padding:4px;background:#111c2d;border-radius:14px}nav button{flex:1;border:0;background:transparent;padding:10px 0}button[aria-pressed=true],#play{color:#121d2a;background:var(--gold)}section{position:relative;margin:12px 0;border-radius:18px;overflow:hidden;border:1px solid var(--line)}canvas{width:100%;height:clamp(335px,50svh,530px);display:block;touch-action:pan-y}#caption,#hint{position:absolute;left:14px;background:#050b16aa;padding:5px 10px;border-radius:8px;pointer-events:none;font-size:13px}#caption{top:14px}#hint{bottom:12px;color:#d1deed;font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:6px 0 14px;text-align:center}.stats div+div{border-left:1px solid var(--line)}b{display:block;margin-top:4px;font-weight:500;font-size:19px;color:var(--gold);font-variant-numeric:tabular-nums}.row{justify-content:flex-start;flex-wrap:wrap}#site{margin:0 0 12px}#site select{flex:1}#lat,#lon{width:86px}.panel{border:1px solid var(--line);border-radius:16px;background:#0e1826;padding:14px}.line{flex-wrap:wrap}#date{flex:1}#slider{width:100%;margin:9px 0 0;accent-color:var(--gold);padding:0}footer{font-size:11px;margin:2px 0 13px}.row button,.row select{flex:1;white-space:nowrap}details{margin:16px 0;line-height:1.9;color:#a9b9ce;font-size:13px}[hidden]{display:none!important}#error{color:var(--gold)}@media(max-width:540px){main{padding:0 10px 20px}header{padding:14px 3px}h1{font-size:19px}button,input,select{font-size:14px;padding:8px}b{font-size:16px}small{font-size:12px}.panel{padding:10px}.row,.line{gap:5px}#date{max-width:54%}#site select{max-width:100%}#speed{flex:1.4}}
-select{appearance:none;height:42px;padding:0 20px 0 9px;line-height:40px;background:#111d2c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1L5 5L9 1' stroke='white' fill='none'/%3E%3C/svg%3E") no-repeat right 7px center}#site{min-height:42px}#coords{margin-bottom:12px}#hemi{margin-top:10px;gap:6px}#hemi button{font-size:14px;padding:8px 3px;color:#bfd1e6}#hemi button[aria-pressed=true]{background:#193a43;color:#abefdf;border-color:#377b78}#stats.pair{grid-template-columns:1fr 1fr}#stats.pair b{font-size:15px}#stats.pair small{display:block;margin-top:4px}#sites{display:flex;gap:6px;margin-top:8px}#sites select{flex:1;width:0}section{margin-top:8px}section.dual canvas{height:clamp(295px,43svh,460px)}section.dual #hint{left:50%;transform:translateX(-50%);white-space:nowrap}#hemiNote{display:block;text-align:center;margin:8px 0;font-size:12px}#coords{margin-top:10px}#hemi button:disabled{opacity:.5}</style>
+select{appearance:none;height:42px;padding:0 20px 0 9px;line-height:40px;background:#111d2c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1L5 5L9 1' stroke='white' fill='none'/%3E%3C/svg%3E") no-repeat right 7px center}#site{min-height:42px}#coords{margin-bottom:12px}#hemi{margin-top:10px;gap:6px}#hemi button{font-size:14px;padding:8px 3px;color:#bfd1e6}#hemi button[aria-pressed=true]{background:#193a43;color:#abefdf;border-color:#377b78}#stats.pair{grid-template-columns:1fr 1fr}#stats.pair b{font-size:15px}#stats.pair small{display:block;margin-top:4px}#sites{display:flex;gap:6px;margin-top:8px}#sites select{flex:1;width:0}section{margin-top:8px}section.dual #sky{height:clamp(295px,43svh,460px)}section.dual #hint{left:50%;transform:translateX(-50%);white-space:nowrap}#hemiNote{display:block;text-align:center;margin:8px 0;font-size:12px}#coords{margin-top:10px}#hemi button:disabled{opacity:.5}
+.loc{display:flex;position:absolute;top:9px;right:9px;align-items:center;flex-direction:column;padding:3px 3px 5px;border-radius:14px;background:#060f1bd9;border:1px solid #a7c9ee38;font-size:11px;color:#ffda95;line-height:1.3}
+.loc canvas{width:clamp(68px,10vw,96px);height:auto;aspect-ratio:1}
+.dual .loc{left:5px;top:5px;right:auto;padding:2px 2px 4px;font-size:10px}
+.dual #loc1{left:calc(50% + 5px)}
+.dual .loc canvas{width:clamp(49px,15vw,72px)}
+section:not(.orbit) #caption{max-width:calc(100% - 112px);left:9px;top:10px}
+#where{padding:18px;text-align:center;background:#0b1626;color:#eef5ff;border:1px solid #39516b;border-radius:22px;width:min(90vw,370px)}
+#where::backdrop{background:#020913c9}
+#whereBall{width:100%;height:auto;aspect-ratio:1}
+#whereCoords{color:#ffda95;font-size:14px;margin:12px 0 0}
+#whereNote{font-size:14px;line-height:1.7;color:#bdcce0;text-align:left}
+#whereName{margin:0;font-size:18px}
+#closeWhere{width:100%}
+</style>
 <main><header><a href="globe.html">← Atlas 地球</a><h1>日地月观测台</h1></header>
 <nav><button aria-pressed="true">站在地球上</button><button>置身太空</button><button>站在月球上</button></nav>
 <div class="row" id="hemi"><button id="nSide">北半球</button><button id="sSide">南半球</button><button id="both">南北对比</button></div>
 <div id="sites"><select id="city" aria-label="地球观测点"><option value="39.13,117.2">天津</option><option value="31.23,121.47">上海</option><option value="35.68,139.69">东京</option><option value="51.51,-0.13">伦敦</option><option value="40.71,-74">纽约</option><option value="0,0">赤道 · 0°</option><option value="custom">自定坐标</option></select><select id="southern" hidden aria-label="南半球观测点"><option value="-33.87,151.21">悉尼</option><option value="-31.95,115.86">珀斯</option><option value="-33.92,18.42">开普敦</option><option value="-34.6,-58.38">布宜诺斯艾利斯</option><option value="-36.85,174.76">奥克兰</option><option value="mirror">同经度对称点</option><option value="custom">自定坐标</option></select></div>
-<div class="row" id="coords" hidden>纬度 <input type="number" id="lat" min="0" max="90" value="39.13" step="any"> 经度 <input type="number" id="lon" min="-180" max="180" value="117.2" step="any"><small>北纬、东经为正</small></div><div class="row" id="southCoords" hidden>纬度 <input type="number" id="slat" min="-90" max="0" value="-33.87" step="any"> 经度 <input type="number" id="slon" min="-180" max="180" value="151.21" step="any"><small>南纬用负数</small></div><small id="hemiNote" hidden></small><section><canvas id="sky" aria-label="天体观测示意"></canvas><span id="caption"></span><span id="hint"></span></section>
+<div class="row" id="coords" hidden>纬度 <input type="number" id="lat" min="0" max="90" value="39.13" step="any"> 经度 <input type="number" id="lon" min="-180" max="180" value="117.2" step="any"><small>北纬、东经为正</small></div><div class="row" id="southCoords" hidden>纬度 <input type="number" id="slat" min="-90" max="0" value="-33.87" step="any"> 经度 <input type="number" id="slon" min="-180" max="180" value="151.21" step="any"><small>南纬用负数</small></div><small id="hemiNote" hidden></small><section><canvas id="sky" aria-label="天体观测示意"></canvas><span id="caption"></span><span id="hint"></span><button class="loc" id="loc0" hidden><canvas aria-hidden="true"></canvas>观测点 ⤢</button><button class="loc" id="loc1" hidden><canvas aria-hidden="true"></canvas>观测点 ⤢</button></section>
+<dialog id="where" aria-labelledby="whereName"><h2 id="whereName"></h2><p id="whereCoords"></p><canvas id="whereBall" aria-label="观测位置放大图"></canvas><p id="whereNote"></p><button id="closeWhere">返回观测</button></dialog>
 <div class="stats" id="stats"></div>
 <div class="row" id="site"><button id="find">跳到月亮可见时</button>
 <select id="base" hidden aria-label="月面观测点"><option value="60">月球正面 · 东经 60°</option><option value="0">月球正面 · 经度 0°</option><option value="-85">月球西缘 · 西经 85°</option><option value="180">月球背面 · 经度 180°</option></select>
@@ -309,9 +324,9 @@ function state(t,point=coords()){
  const moon=mode===2,[lat,lon]=moon?[0,+$('base').value]:point,[up,east,north]=siteFrame(moon?L:E,lat,lon);
  const O=moon?add(M,mul(up,1737.4/AU)):vec(A.ObserverVector(d,new A.Observer(lat,lon,0),false));
  const aim=unit(sub(moon?[0,0,0]:M,O)),alt=asin(clamp(dot(up,aim)))/rad,az=(atan2(dot(aim,east),dot(aim,north))/rad+360)%360;
- return {M,S,E,L,up,north,east,aim,alt,az,solar:asin(clamp(dot(up,unit(sub(S,O)))))/rad}
+ return {lat,lon,M,S,E,L,up,north,east,aim,alt,az,solar:asin(clamp(dot(up,unit(sub(S,O)))))/rad}
 }
-function disk(x,y,r,earth,axes,toEye,top,sun){
+function disk(x,y,r,earth,axes,toEye,top,sun,pen=ctx,map=false){
  const right=unit(cross(top,toEye)),up=cross(toEye,right),n=Math.ceil(r*2*Math.min(devicePixelRatio,2)),T=tex[earth?0:1];
  if(!T)return;
  off.width=off.height=n;const im=g.createImageData(n,n),buf=im.data;
@@ -321,11 +336,76 @@ function disk(x,y,r,earth,axes,toEye,top,sun){
   let Z=sqrt(Z2),p=[X,Y,Z],u=(.5+atan2(dot(b,p),dot(a,p))/(2*PI))%1,v=.5-asin(clamp(dot(c,p)))/PI;
   let src=4*((u*T.width|0)+Math.min(T.height-1,v*T.height|0)*T.width),dest=4*(j*n+i);
   let li=dot(p,s),light=.065+(earth?1.38:1.13)*Math.pow(Math.max(0,li),earth?.51:.33),rim=earth?Math.pow(1-Z,2)*clamp(li+.4,0,1):0;
+  if(map)light=(earth?1.36:1.1)*(.68+.32*Z);
   for(let k=0;k<3;k++)buf[dest+k]=T.data[src+k]*light+rim*[44,133,216][k]+(1-light)*[3,6,12][k];
   buf[dest+3]=255
  }
- g.putImageData(im,0,0);ctx.save();ctx.shadowBlur=earth?12:5;ctx.shadowColor=earth?'#549cee87':'#fff5cf33';ctx.drawImage(off,x-r,y-r,2*r,2*r);ctx.restore()
+ g.putImageData(im,0,0);pen.save();pen.shadowBlur=earth?12:5;pen.shadowColor=earth?'#549cee87':'#fff5cf33';pen.drawImage(off,x-r,y-r,2*r,2*r);pen.restore()
 }
+// Orthographic locator, with north up. Use the same body-fixed axes as the sky.
+function siteInfo(st,i){
+ const moon=mode===2;
+ return {moon,lat:st.lat,lon:st.lon,name:moon?$('base').selectedOptions[0].text:locationName(side===2?i:side===1)};
+}
+function coordinates({lat,lon}){
+ return (lat===0?'赤道':(lat>0?'北纬 ':'南纬 ')+Math.abs(lat).toFixed(2)+'°')+' · '+(Math.abs(lon)===180?'180°':(lon<0?'西经 ':'东经 ')+Math.abs(lon).toFixed(2)+'°')
+}
+function locator(canvas,info,big=false){
+ const {lat,lon,moon}=info;
+ const dpr=Math.min(devicePixelRatio||1,2),size=canvas.clientWidth;
+ if(!size||!tex.length)return;
+ const key=[lat,lon,moon,size,dpr].join('/');
+ if(canvas.dataset.drawn===key)return;
+ canvas.dataset.drawn=key;
+ canvas.width=canvas.height=Math.round(size*dpr);
+ const pen=canvas.getContext('2d'),c=size/2,r=c-(big?19:4);
+ pen.setTransform(dpr,0,0,dpr,0,0);
+ const axes=[[1,0,0],[0,1,0],[0,0,1]],centerLat=Math.sign(lat)*Math.max(0,Math.abs(lat)-49);
+ const centerLon=moon?(lon===180?180:Math.sign(lon)*Math.max(0,Math.abs(lon)-51)):Math.round(lon/60)*60;
+ const [face,right,top]=siteFrame(axes,centerLat,centerLon);
+ const project=(v)=>[c+r*dot(v,right),c-r*dot(v,top)];
+ const circle=(x,y,r,fill,stroke,width=1)=>{
+   pen.beginPath();pen.arc(x,y,r,0,2*PI);
+   if(fill){pen.fillStyle=fill;pen.fill()}
+   if(stroke){pen.lineWidth=width;pen.strokeStyle=stroke;pen.stroke()}
+ };
+ disk(c,c,r,!moon,axes,face,top,face,pen,true);
+ circle(c,c,r,null,'#c4dcf48c');
+ function curve(fn,color,width=1){
+   pen.beginPath();let open=false;
+   for(let k=-180;k<=180;k+=2){
+    const v=fn(k);if(dot(v,face)<-.00001){open=false;continue}
+    const p=project(v);if(!open)pen.moveTo(...p);else pen.lineTo(...p);open=true
+   }
+   pen.strokeStyle=color;pen.lineWidth=width;pen.stroke()
+ }
+ const at=(a,b)=>siteFrame(axes,a,b)[0];
+ if(big){
+  for(let a of [-60,-30,30,60])curve(b=>at(a,b),'#d9ebff40');
+  for(let b=0;b<180;b+=30)curve(a=>at(a,b),'#d9ebff40');
+  pen.fillStyle='#d9e8f7';pen.textAlign='center';pen.font='12px system-ui';
+  pen.fillText('北',c,13);pen.fillText('南',c,size-3)
+ }
+ pen.setLineDash(big?[5,4]:[2,2]);curve(b=>at(0,b),'#ffffffbd',big?1.4:1);pen.setLineDash([]);
+ const [x,y]=project(at(lat,lon)),q=big?6:3.1;
+ circle(x,y,q*2.1,'#13213566','#fff4d7',big?1.6:1);
+ circle(x,y,q*1.25,'#ffb735','#271a12',big?2:1.2);
+ circle(x,y,q*.52,'#fff8da')
+}
+function markSite(i,st){
+ const button=$('loc'+i),info=siteInfo(st,i);
+ button.hidden=false;button.info=info;
+ button.setAttribute('aria-label','放大观测点 · '+info.name+' · '+coordinates(info));
+ locator(button.querySelector('canvas'),info)
+}
+for(let i=0;i<2;i++)$('loc'+i).onclick=()=>{
+ const info=$('loc'+i).info;
+ $('whereName').textContent=info.name;
+ $('whereCoords').textContent=coordinates(info);
+ $('whereNote').textContent=(info.moon?'你站在月球上，抬头找地球。':'你站在地球上，抬头找月亮。')+'金色圆点是观测位置，虚线是赤道。小球始终北朝上，不显示昼夜。';
+ $('where').showModal();locator($('whereBall'),info,true)
+};
+$('closeWhere').onclick=()=>$('where').close();
 function line(x,y,X,Y,color,width=1){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
 function label(s,x,y,color='#fff2d8',size=13){ctx.save();ctx.textAlign='center';ctx.font=size+'px system-ui';ctx.shadowColor='#000';ctx.shadowBlur=5;ctx.fillStyle=color;ctx.fillText(s,x,y);ctx.restore()}
 function bg(solar){
@@ -340,7 +420,7 @@ function bg(solar){
 function ground(st,pair=false){
  const {M,S,E,L,up,aim,alt,az,solar,north}=st,moon=mode===2,target=moon?'地球':'月亮',sun=unit(moon?S:sub(S,M)),eye=mul(aim,-1);
  const hz=h*.80,x=pair?w*.54:w/2,visible=alt>=0;
- const scale0=(hz-52-Math.min(w*.22,h*.12))/90;
+ const scale0=(hz-(pair?Math.max(76,Math.min(100,w*.30+32)):52)-Math.min(w*.22,h*.12))/90;
  const r=Math.min(w*(pair?.22:.16),h*.12,Math.max(5,alt*scale0*.88));
  const scale=scale0,y=hz-alt*scale;
  bg(solar);
@@ -388,13 +468,21 @@ function draw(){
  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
  ctx.setTransform(dpr,0,0,dpr,0,0);
  const st=state(ms),pair=mode===0&&side===2;
+ cv.parentElement.classList.toggle('orbit',mode===1);
+ if(mode===1)$('loc0').hidden=true;
+ if(!pair)$('loc1').hidden=true;
+ if(!pair&&mode!==1)markSite(0,st);
  $('caption').hidden=pair;$('stats').classList.toggle('pair',pair);
  if(pair){
   const full=w;w=full/2;
   const cards=[st,state(ms,southCoords())].map((p,i)=>{
    ctx.save();ctx.translate(i*w,0);ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip();
    const light=ground(p,true);
-   label(locationName(i),w/2,26,'#f8e9ce',14);ctx.restore();
+   markSite(i,p);
+   const start=$('loc'+i).offsetWidth+9;
+   ctx.font='13px system-ui';ctx.textAlign='center';ctx.fillStyle='#fff2d8';ctx.shadowColor='#000';ctx.shadowBlur=5;
+   const title=locationName(i);const parts=title.includes('°')?title.split(' '):[title];
+   parts.forEach((part,j)=>ctx.fillText(part,(start+w)/2,26+j*17,w-start-6));ctx.restore();
    return '<div><small>'+((i?southCoords():northCoords())[0]===0?'赤道':['北半球','南半球'][i])+' · 月亮高度</small><b>'+deg(p.alt)+'</b><small>亮面 '+light+' · '+(p.alt>=0?'地平线上':'地平线下')+'</small></div>'
   });
   line(w,0,w,h,'#8eacc855');w=full;$('stats').innerHTML=cards.join('');
