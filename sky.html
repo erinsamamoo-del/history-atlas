@@ -15,19 +15,40 @@ section:not(.orbit) #caption{max-width:calc(100% - 112px);left:9px;top:10px}
 #whereNote{font-size:14px;line-height:1.7;color:#bdcce0;text-align:left}
 #whereName{margin:0;font-size:18px}
 #closeWhere{width:100%}
+
+#lunarModel{background:#0d1828;border:1px solid #2c3a51;border-radius:16px;margin-top:10px;padding:11px 12px 9px}
+#position{font-size:14px;color:#ffd388}
+#slice{height:clamp(168px,23svh,235px);width:100%;max-width:540px;margin:auto}
+#stops button{font-size:13px;padding:6px 3px}
+#moonLon{width:100%;margin:3px 0;accent-color:#ffda95;padding:0;display:block}
+#meaning{font-size:13px;color:#dce7f5;text-align:center;margin:3px auto 9px}
+#lunarModel footer{margin:0 0 7px}
+#lunarModel .line small{font-size:12px;color:#70ede2}
+section.lunar #sky{height:clamp(245px,34svh,385px)}
+section.lunar #caption{max-width:95%;font-size:12px}
+section.lunar #hint{bottom:4px;padding:2px 7px;font-size:11px}
+#moonExplain{margin:10px 0;line-height:1.7}
 </style>
 <main><header><a href="globe.html">← Atlas 地球</a><h1>日地月观测台</h1></header>
 <nav><button aria-pressed="true">站在地球上</button><button>置身太空</button><button>站在月球上</button></nav>
 <div class="row" id="hemi"><button id="nSide">北半球</button><button id="sSide">南半球</button><button id="both">南北对比</button></div>
 <div id="sites"><select id="city" aria-label="地球观测点"><option value="39.13,117.2">天津</option><option value="31.23,121.47">上海</option><option value="35.68,139.69">东京</option><option value="51.51,-0.13">伦敦</option><option value="40.71,-74">纽约</option><option value="0,0">赤道 · 0°</option><option value="custom">自定坐标</option></select><select id="southern" hidden aria-label="南半球观测点"><option value="-33.87,151.21">悉尼</option><option value="-31.95,115.86">珀斯</option><option value="-33.92,18.42">开普敦</option><option value="-34.6,-58.38">布宜诺斯艾利斯</option><option value="-36.85,174.76">奥克兰</option><option value="mirror">同经度对称点</option><option value="custom">自定坐标</option></select></div>
-<div class="row" id="coords" hidden>纬度 <input type="number" id="lat" min="0" max="90" value="39.13" step="any"> 经度 <input type="number" id="lon" min="-180" max="180" value="117.2" step="any"><small>北纬、东经为正</small></div><div class="row" id="southCoords" hidden>纬度 <input type="number" id="slat" min="-90" max="0" value="-33.87" step="any"> 经度 <input type="number" id="slon" min="-180" max="180" value="151.21" step="any"><small>南纬用负数</small></div><small id="hemiNote" hidden></small><section><canvas id="sky" aria-label="天体观测示意"></canvas><span id="caption"></span><span id="hint"></span><button class="loc" id="loc0" hidden><canvas aria-hidden="true"></canvas>观测点 ⤢</button><button class="loc" id="loc1" hidden><canvas aria-hidden="true"></canvas>观测点 ⤢</button></section>
+<div class="row" id="coords" hidden>纬度 <input type="number" id="lat" min="0" max="90" value="39.13" step="any"> 经度 <input type="number" id="lon" min="-180" max="180" value="117.2" step="any"><small>北纬、东经为正</small></div><div class="row" id="southCoords" hidden>纬度 <input type="number" id="slat" min="-90" max="0" value="-33.87" step="any"> 经度 <input type="number" id="slon" min="-180" max="180" value="151.21" step="any"><small>南纬用负数</small></div><small id="hemiNote" hidden></small><div id="lunarModel" hidden>
+<div class="line"><strong id="position"></strong><small>━ 当地地平线</small></div>
+<canvas id="slice" aria-label="月球剖面，金色小人站在观测点，青线表示当地地平线，右侧为地球方向"></canvas>
+<div id="meaning"></div>
+<input id="moonLon" aria-label="月面经度" type="range" min="-180" max="180" step="1" value="0">
+<footer><span>西经 180°</span><span>90° 西</span><span>0°</span><span>90° 东</span><span>东经 180°</span></footer>
+<div class="row" id="stops"><button data-lon="0">正面中央</button><button data-lon="60">东经 60°</button><button data-lon="-85">西经 85°</button><button data-lon="180">背面中央</button></div></div>
+<section><canvas id="sky" aria-label="天体观测示意"></canvas><span id="caption"></span><span id="hint"></span><button class="loc" id="loc0" hidden><canvas aria-hidden="true"></canvas>观测点 ⤢</button><button class="loc" id="loc1" hidden><canvas aria-hidden="true"></canvas>观测点 ⤢</button></section>
 <dialog id="where" aria-labelledby="whereName"><h2 id="whereName"></h2><p id="whereCoords"></p><canvas id="whereBall" aria-label="观测位置放大图"></canvas><p id="whereNote"></p><button id="closeWhere">返回观测</button></dialog>
 <div class="stats" id="stats"></div>
 <div class="row" id="site"><button id="find">跳到月亮可见时</button>
-<select id="base" hidden aria-label="月面观测点"><option value="60">月球正面 · 东经 60°</option><option value="0">月球正面 · 经度 0°</option><option value="-85">月球西缘 · 西经 85°</option><option value="180">月球背面 · 经度 180°</option></select>
+
 <select id="angle" hidden aria-label="太空视角"><option value="65">俯看地月轨道</option><option value="15">侧看地月轨道</option><option value="-55">从南侧看</option></select><button hidden id="reset">复位视角</button>
 </div>
 
+<details id="moonExplain" hidden><summary>为什么换个站位，地球就变了？</summary>想象你从月球正面中央沿赤道走向背面。你的脚始终贴着月面，头顶朝向远离月心的方向。每走过 30° 经度，头顶和地平线就跟着转了 30°。地球很远，同一时刻指向它的方向几乎不变。<br>上图把你、月心和地球放在同一个剖面里，始终让地球方向朝右。左右两侧的站点可能呈现相似的剖面。金线表示朝向地球的视线，红色虚线表示被月球挡住的部分。球体大小和间距仅供示意。<br>下图是你抬头看到的天空。地球的亮面比例几乎不随站位变化，但亮面朝向会跟着你眼中的上下方向旋转。月球有天平动，正面中央的地球也会略微偏离头顶。</details>
 <div class="panel"><div class="line" style="margin-bottom:10px;font-size:13px;font-variant-numeric:tabular-nums"><span id="clockMode"></span><span id="clockTime"></span></div><div class="line"><input type="datetime-local" id="date" min="1800-01-01T00:00" max="2200-12-31T23:59" aria-label="北京时间"><small>北京时间</small><button id="now">现在</button></div>
 <input type="range" id="slider" min="0" max="1439" value="0" aria-label="一天内的时间"><footer><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></footer>
 <div class="row"><button id="prev">−1 天</button><button id="play">播放</button><select id="speed" aria-label="播放速度"><option value="10">10 分/秒</option><option value="60" selected>1 小时/秒</option><option value="1440">1 天/秒</option></select><button id="next">+1 天</button></div></div>
@@ -321,7 +342,7 @@ function locationName(south){
 }
 function state(t,point=coords()){
  const d=new Date(t),M=vec(A.GeoVector('Moon',d,true)),S=vec(A.GeoVector('Sun',d,true)),E=frame(false,d),L=frame(true,d);
- const moon=mode===2,[lat,lon]=moon?[0,+$('base').value]:point,[up,east,north]=siteFrame(moon?L:E,lat,lon);
+ const moon=mode===2,[lat,lon]=moon?[0,+$('moonLon').value]:point,[up,east,north]=siteFrame(moon?L:E,lat,lon);
  const O=moon?add(M,mul(up,1737.4/AU)):vec(A.ObserverVector(d,new A.Observer(lat,lon,0),false));
  const aim=unit(sub(moon?[0,0,0]:M,O)),alt=asin(clamp(dot(up,aim)))/rad,az=(atan2(dot(aim,east),dot(aim,north))/rad+360)%360;
  return {lat,lon,M,S,E,L,up,north,east,aim,alt,az,solar:asin(clamp(dot(up,unit(sub(S,O)))))/rad}
@@ -345,7 +366,7 @@ function disk(x,y,r,earth,axes,toEye,top,sun,pen=ctx,map=false){
 // Orthographic locator, with north up. Use the same body-fixed axes as the sky.
 function siteInfo(st,i){
  const moon=mode===2;
- return {moon,lat:st.lat,lon:st.lon,name:moon?$('base').selectedOptions[0].text:locationName(side===2?i:side===1)};
+ return {moon,lat:st.lat,lon:st.lon,name:moon?'你的视野':locationName(side===2?i:side===1)};
 }
 function coordinates({lat,lon}){
  return (lat===0?'赤道':(lat>0?'北纬 ':'南纬 ')+Math.abs(lat).toFixed(2)+'°')+' · '+(Math.abs(lon)===180?'180°':(lon<0?'西经 ':'东经 ')+Math.abs(lon).toFixed(2)+'°')
@@ -417,16 +438,71 @@ function bg(solar){
  let seed=41,rand=()=>((seed=seed*16807%2147483647)/2147483647);
  for(let i=0;i<w*h/540;i++){let x=rand()*w,y=rand()*h,r=rand()**4*1.35+.35;ctx.fillStyle='rgba(226,238,255,'+((.2+rand()*.65)*(1-day))+')';ctx.fillRect(x,y,r,r)}
 }
+// Section through the site, lunar centre and Earth. Keep the sight direction horizontal.
+// The observer's radial unit vector projects to (sin altitude, -cos altitude).
+function lunarSection(st){
+ const c=$('slice'),p=c.getContext('2d'),W=c.clientWidth,H=c.clientHeight,d=Math.min(devicePixelRatio,2);
+ if(!W||!H)return;
+ if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}
+ p.setTransform(d,0,0,d,0,0);p.clearRect(0,0,W,H);
+ const a=st.alt*rad,U=sin(a),V=-cos(a),R=Math.min(H*.31,W*.185),cx=W*.35,cy=H*.605,x=cx+R*U,y=cy+R*V,ex=W*.856,er=Math.min(R*.39,24);
+ const gold='#ffd388',teal='#70ede2',white='#ecf2fe';
+ function seg(x1,y1,x2,y2,col,width=1,dash=[]){
+  p.beginPath();p.setLineDash(dash);p.strokeStyle=col;p.lineWidth=width;p.moveTo(x1,y1);p.lineTo(x2,y2);p.stroke();p.setLineDash([])
+ }
+ function circle(X,Y,r,fill){p.beginPath();p.arc(X,Y,r,0,2*PI);p.fillStyle=fill;p.fill()}
+ function txt(str,X,Y,col=white){
+  p.save();p.textAlign='center';p.font='12px system-ui';p.fillStyle=col;p.shadowColor='#000';p.shadowBlur=4;p.fillText(str,X,Y);p.restore()
+ }
+ // Texture is illustrative. Only the cross-section geometry encodes the observing position.
+ const axes=[[1,0,0],[0,1,0],[0,0,1]];
+ disk(cx,cy,R,false,axes,[0,-1,0],axes[2],[0,-1,0],p,true);
+ circle(cx,cy,R,'#07131f69');
+ seg(cx,cy,x,y,'#f6faffaa',1.3,[3,3]);circle(cx,cy,2,'#fff9e2');
+ txt('月球',cx,cy+R*.52);
+ const len=R*1.17,dx=-V,dy=U;
+ seg(x-len*dx,y-len*dy,x+len*dx,y+len*dy,teal,1.8);
+ const edge=x+Math.max(0,-2*R*U),end=ex-er-6;
+ if(U<0)seg(x,y,edge,y,'#ff9a86',2.6,[4,3]);
+ seg(edge,y,end,y,gold,1.8,[6,3]);
+ seg(end-6,y-4,end,y,gold,1.8);seg(end-6,y+4,end,y,gold,1.8);
+ if(Math.abs(a)>.05){p.beginPath();p.moveTo(x,y);p.arc(x,y,R*.45,Math.min(a,0),Math.max(a,0));p.closePath();p.fillStyle=U>=0?'#ffc26341':'#ff837c52';p.fill();p.strokeStyle=U>=0?gold:'#ff9a86';p.lineWidth=1;p.stroke()}
+ // A standing figure, feet on the tangent and head along local up.
+ p.save();p.translate(x,y);p.rotate(a);p.lineCap='round';
+ for(const [color,b] of [['#081321',4.8],[gold,2.5]]){
+  seg(0,0,-3,-7,color,b);seg(0,0,3,-7,color,b);seg(0,-7,0,-16,color,b);
+  seg(-6,-10,0,-14,color,b);seg(0,-14,6,-10,color,b)
+ }
+ circle(0,-20,5,'#081321');circle(0,-20,3.6,gold);circle(0,0,3,gold);p.restore();
+ disk(ex,y,er,true,axes,[1,0,0],axes[2],[1,0,0],p,true);
+ txt('地球方向',ex,y+er+17);txt(deg(st.alt),ex,y-er-8,gold);
+ const lon=st.lon,site=lon===0?'0°':Math.abs(lon)===180?'180°':(lon>0?'东经 ':'西经 ')+Math.abs(lon)+'°';
+ $('position').textContent='月面赤道 · '+site;
+ $('meaning').textContent=st.alt<0?'月球挡住视线，地球中心在地平线下。':st.alt>75?'地球接近头顶，几乎需要直直往上看。':st.alt<1?'地球中心贴近地平线。':'沿脚下的青线平视，再抬头 '+deg(st.alt)+' 看地球。';
+ $('moonLon').value=lon;
+ for(const k of $('stops').children)k.setAttribute('aria-pressed',+k.dataset.lon===lon)
+}
+function moveBase(value){$('moonLon').value=value;draw()}
+$('moonLon').oninput=e=>moveBase(e.target.value);
+for(const k of $('stops').children)k.onclick=()=>moveBase(k.dataset.lon);
+
 function ground(st,pair=false){
  const {M,S,E,L,up,aim,alt,az,solar,north}=st,moon=mode===2,target=moon?'地球':'月亮',sun=unit(moon?S:sub(S,M)),eye=mul(aim,-1);
  const hz=h*.80,x=pair?w*.54:w/2,visible=alt>=0;
  const scale0=(hz-(pair?Math.max(76,Math.min(100,w*.30+32)):52)-Math.min(w*.22,h*.12))/90;
- const r=Math.min(w*(pair?.22:.16),h*.12,Math.max(5,alt*scale0*.88));
+ const r=moon?Math.min(w*.135,h*.12):Math.min(w*(pair?.22:.16),h*.12,Math.max(5,alt*scale0*.88));
  const scale=scale0,y=hz-alt*scale;
  bg(solar);
  let top=Math.abs(dot(eye,up))>.999999?north:up;
  if(visible){ctx.save();ctx.setLineDash([3,5]);line(x,y,x,hz,'#ffffff60');ctx.restore()}
- if(visible){ctx.save();ctx.beginPath();ctx.rect(0,0,w,hz);ctx.clip();disk(x,y,r,moon,moon?E:L,eye,top,sun);ctx.restore()}
+ const low=moon&&visible&&y+r>hz-2;
+ if(low){
+  const xx=x-Math.min(w*.24,r*2.3),yy=hz-r-24;
+  line(xx,yy,x,y,'#ffda95',1.3);
+  disk(xx,yy,r,true,E,eye,top,sun);
+  ctx.beginPath();ctx.arc(x,y,3.5,0,PI*2);ctx.fillStyle='#ffda95';ctx.fill();
+  label('球心 '+deg(alt),x+46,y-9,'#ffda95',12)
+ }else if(visible){ctx.save();ctx.beginPath();ctx.rect(0,0,w,hz);ctx.clip();disk(x,y,r,moon,moon?E:L,eye,top,sun);ctx.restore()}
  if(!visible){
   label(target+'在地平线下',w/2,hz*.54,'#eef1fa',pair?13:16);
   label('↓ '+deg(-alt),w/2,hz*.54+25,'#ffe0a6',15)
@@ -437,10 +513,10 @@ function ground(st,pair=false){
   for(let i=0;i<=w;i+=2){let z=i/w;ctx.lineTo(i,hz+h*(.021+.041*k+.015*cos(z*13+k)+.006*sin(z*56+k)+.003*sin(z*190)+.01*cos(z*29+k)+.0017*sin(z*420+k)+.001*sin(z*2090+k)))}
   ctx.lineTo(w,h);ctx.closePath();ctx.fillStyle=(moon?['#78787b','#48494d','#272a30']:['#25405a','#12263b','#091527'])[k];ctx.fill()
  }
- line(0,hz,w,hz,'#ffffff50');label(['北','东北','东','东南','南','西南','西','西北'][Math.round(az/45)%8]+' · '+deg(az),x,hz+19);
+ line(0,hz,w,hz,moon?'#70ede2':'#ffffff50');label(['北','东北','东','东南','南','西南','西','西北'][Math.round(az/45)%8]+' · '+deg(az),x,hz+19);
  if(pair)return ((1+dot(eye,sun))*50).toFixed(1)+'%';
- $('caption').textContent=(moon?'月面赤道':locationName(side===1))+'  /  '+target+(visible?'在地平线上方':'在地平线下');
- $('hint').textContent=visible?'朝向'+target+' · 天体放大显示':'当前观测点不可见';
+ $('caption').textContent=(moon?'你的视野':locationName(side===1))+'  /  '+target+(visible?'在地平线上方':'在地平线下');
+ $('hint').textContent=moon?(low?'金点为球心 · 左侧为放大图':visible?'地球放大示意 · 高度按球心计算':'地球中心在地平线下'):(visible?'朝向'+target+' · 天体放大显示':'当前观测点不可见');
  stats([[target+'亮面',((1+dot(eye,sun))*50).toFixed(1)+'%'],[target+'高度',deg(alt)],['太阳高度',deg(solar)]])
 }
 function space({M,S,E,L}){
@@ -469,9 +545,10 @@ function draw(){
  ctx.setTransform(dpr,0,0,dpr,0,0);
  const st=state(ms),pair=mode===0&&side===2;
  cv.parentElement.classList.toggle('orbit',mode===1);
- if(mode===1)$('loc0').hidden=true;
+ if(mode!==0)$('loc0').hidden=true;
+ if(mode===2)lunarSection(st);
  if(!pair)$('loc1').hidden=true;
- if(!pair&&mode!==1)markSite(0,st);
+ if(!pair&&mode===0)markSite(0,st);
  $('caption').hidden=pair;$('stats').classList.toggle('pair',pair);
  if(pair){
   const full=w;w=full/2;
@@ -503,7 +580,10 @@ function setTime(t,auto=false){
 }
 function switchTo(i){
  mode=i;tabs.forEach((t,k)=>t.setAttribute('aria-pressed',i===k));
- for(let [name,k] of Object.entries({city:0,find:0,angle:1,reset:1,base:2}))$(name).hidden=i!==k;
+ for(let [name,k] of Object.entries({city:0,find:0,angle:1,reset:1}))$(name).hidden=i!==k;
+ $('lunarModel').hidden=$('moonExplain').hidden=i!==2;
+ $('site').hidden=i===2;
+ cv.parentElement.classList.toggle('lunar',i===2);
  const earth=i===0;
  $('hemi').hidden=$('sites').hidden=!earth;
  $('city').hidden=!earth||side===1;$('southern').hidden=!earth||side===0;
@@ -535,7 +615,7 @@ $('prev').onclick=()=>setTime(ms-86400000);$('next').onclick=()=>setTime(ms+8640
 $('slider').oninput=e=>setTime(Math.floor((ms+28800000)/86400000)*86400000-28800000+e.target.value*60000);
 ['nSide','sSide','both'].forEach((id,k)=>$(id).onclick=()=>{side=k;switchTo(0)});
 $('city').onchange=$('southern').onchange=()=>switchTo(0);
-for(const k of ['base','angle','lat','lon','slat','slon'])$(k).onchange=()=>{
+for(const k of ['angle','lat','lon','slat','slon'])$(k).onchange=()=>{
  if($(k).type==='number')$(k).value=clamp(+$(k).value,+$(k).min,+$(k).max);
  switchTo(mode)
 };
